@@ -2,24 +2,19 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <title>Contact Form</title>
     <link rel="stylesheet" href="Main.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, intial-scale=1.0">
-    <title>Contact Form</title>
 </head>
 <body>
 
-    <nav>
-        <button onclick="document.location='index.html'">Home</button>
-        <button onclick="document.location='about.html'">About</button>
-        <button onclick="document.location='contact.html'">Contact</button>
-    </nav>
     <h1>Contact Us</h1>
 
-    <form>
+    <form name="myForm" onsubmit="validateForm(event)">
 
         <label for="fullname">Full Name:</label>
-        <input type="text" id="fullname" name="fullname" required>
+        <input type="text" id="fullname" name="fname" required>
 
         <br><br>
 
@@ -30,6 +25,7 @@
 
         <label for="contact">Preferred Contact Method:</label>
         <select id="contact" name="contact">
+            <option value="">Select a contact method</option>
             <option value="email">Email</option>
             <option value="phone">Phone</option>
             <option value="none">None</option>
@@ -45,6 +41,41 @@
         <input type="submit" value="Submit">
 
     </form>
+
+    <script>
+
+        function validateForm(event) {
+
+            event.preventDefault();
+
+            let x = document.forms["myForm"]["fname"].value;
+            let y = document.forms["myForm"]["email"].value;
+            let z = document.forms["myForm"]["contact"].value;
+
+            if (x === "") {
+                alert("Name must be filled out");
+                return;
+            }
+
+            if (y === "") {
+                alert("Email must be filled out");
+                return;
+            }
+
+            if (z === "") {
+                alert("Please select a contact method");
+                return;
+            }
+
+            console.log(x);
+            console.log(y);
+            console.log(z);
+
+            alert("Form submitted successfully!");
+
+        }
+
+    </script>
 
 </body>
 </html>
